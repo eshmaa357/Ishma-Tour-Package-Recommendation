@@ -1,0 +1,55 @@
+Form submitted at 2025-08-04 05:16:02
+POST data: Array
+(
+    [fname] => Bibek
+    [mobilenumber] => 97798
+    [email] => bibek@g.com
+    [password] => 12
+    [submit] => CREATE ACCOUNT
+)
+
+Mobile validation failed: 97798
+Form submitted at 2025-08-04 05:30:18
+POST data: Array
+(
+    [fname] => Bibek
+    [mobilenumber] => 9815965500
+    [email] => bibek@g.com
+    [password] => bibek
+    [submit] => CREATE ACCOUNT
+)
+
+Email validation failed: bibek@g.com
+Form submitted at 2025-08-06 12:42:20
+POST data: Array
+(
+    [fname] => Bishal Thakuri
+    [mobilenumber] => 9809876543
+    [email] => bishalthakuri@gmail.com
+    [password] => bishalthakuri
+    [submit] => CREATE ACCOUNT
+)
+
+User registered successfully: bishalthakuri@gmail.com
+Form submitted at 2025-08-06 12:49:18
+POST data: Array
+(
+    [fname] => Sneha Lamsal
+    [mobilenumber] => 9823412345
+    [email] => snehalamsal@gmail.com
+    [password] => snehalamsal
+    [submit] => CREATE ACCOUNT
+)
+
+User registered successfully: snehalamsal@gmail.com
+Form submitted at 2025-08-07 05:38:19
+POST data: Array
+(
+    [fname] => Sudha Chapagai
+    [mobilenumber] => 9812333333
+    [email] => sudhachapagai@gmail.com
+    [password] => sudhachapagai
+    [submit] => CREATE ACCOUNT
+)
+
+User registered successfully: sudhachapagai@gmail.com

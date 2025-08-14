@@ -1,0 +1,163 @@
+<?php
+session_start();
+error_reporting(0);
+include('includes/config.php');
+
+if (isset($_POST['submit1'])) {
+    $fname = trim($_POST['fname']);
+    $email = trim($_POST['email']);
+    $mobile = trim($_POST['mobileno']);
+    $subject = $_POST['subject'];
+    $description = $_POST['description'];
+
+    // Name validation: Only letters and spaces, 2-50 characters
+    if (!preg_match("/^[a-zA-Z\s]{2,50}$/", $fname)) {
+        $error = "Please enter a valid name (2-50 characters, letters and spaces only).";
+    }
+    // Email validation: Stricter regex for email
+    else if (!preg_match("/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/", $email)) {
+        $error = "Please enter a valid email address (e.g., user@domain.com).";
+    }
+    // Mobile validation: Exactly 10 digits starting with 9 or +977 followed by 10 digits starting with 9
+    else if (!preg_match("/^(?:\+977)?[9][0-9]{9}$/", $mobile)) {
+        $error = "Please enter a valid 10-digit mobile number starting with 9 (with or without +977).";
+    }
+    else {
+        $sql = "INSERT INTO tblenquiry(FullName,EmailId,MobileNumber,Subject,Description) VALUES(:fname,:email,:mobile,:subject,:description)";
+        $query = $dbh->prepare($sql);
+        $query->bindParam(':fname', $fname, PDO::PARAM_STR);
+        $query->bindParam(':email', $email, PDO::PARAM_STR);
+        $query->bindParam(':mobile', $mobile, PDO::PARAM_STR);
+        $query->bindParam(':subject', $subject, PDO::PARAM_STR);
+        $query->bindParam(':description', $description, PDO::PARAM_STR);
+        $query->execute();
+        $lastInsertId = $dbh->lastInsertId();
+        if ($lastInsertId) {
+            $msg = "Enquiry Successfully submitted";
+        } else {
+            $error = "Something went wrong. Please try again";
+        }
+    }
+}
+?>
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>T&T | Tour and TraveLs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Tourism Management System In PHP" />
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+<link href="css/bootstrap.css" rel='stylesheet' type='text/css' />
+<link href="css/style.css" rel='stylesheet' type='text/css' />
+<link href='//fonts.googleapis.com/css?family=Open+Sans:400,700,600' rel='stylesheet' type='text/css'>
+<link href='//fonts.googleapis.com/css?family=Roboto+Condensed:400,700,300' rel='stylesheet' type='text/css'>
+<link href='//fonts.googleapis.com/css?family=Oswald' rel='stylesheet' type='text/css'>
+<link href="css/font-awesome.css" rel="stylesheet">
+<!-- Custom Theme files -->
+<script src="js/jquery-1.12.0.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<!--animate-->
+<link href="css/animate.css" rel="stylesheet" type="text/css" media="all">
+<script src="js/wow.min.js"></script>
+<script>
+new WOW().init();
+</script>
+<script>
+function validateForm() {
+    var fname = document.forms["enquiry"]["fname"].value;
+    var email = document.forms["enquiry"]["email"].value;
+    var mobileno = document.forms["enquiry"]["mobileno"].value;
+    
+    var nameRegex = /^[a-zA-Z\s]{2,50}$/;
+    if (!nameRegex.test(fname)) {
+        alert("Please enter a valid name (2-50 characters, letters and spaces only).");
+        return false;
+    }
+    
+    var emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address (e.g., user@domain.com).");
+        return false;
+    }
+    
+    var mobileRegex = /^(?:\+977)?[9][0-9]{9}$/;
+    if (!mobileRegex.test(mobileno)) {
+        alert("Please enter a valid 10-digit mobile number starting with 9 (with or without +977).");
+        return false;
+    }
+    
+    return true;
+}
+</script>
+<style>
+.errorWrap {
+    padding: 10px;
+    margin: 0 0 20px 0;
+    background: #fff;
+    border-left: 4px solid #dd3d36;
+    -webkit-box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+}
+.succWrap{
+    padding: 10px;
+    margin: 0 0 20px 0;
+    background: #fff;
+    border-left: 4px solid #5cb85c;
+    -webkit-box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+}
+</style>
+</head>
+<body>
+<!-- top-header -->
+<div class="top-header">
+<?php include('includes/header.php');?>
+<div class="banner-1">
+	<div class="container">
+		<h1 class="wow zoomIn animated animated" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: zoomIn;">T&T-Tour and Travels</h1>
+	</div>
+</div>
+<!--- /banner-1 ---->
+<!--- privacy ---->
+<div class="privacy">
+	<div class="container">
+		<h3 class="wow fadeInDown animated animated" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInDown;">Enquiry Form</h3>
+		<form name="enquiry" method="post" onsubmit="return validateForm()">
+		 <?php if($error){?><div class="errorWrap"><strong>ERROR</strong>:<?php echo htmlentities($error); ?> </div><?php } 
+				else if($msg){?><div class="succWrap"><strong>SUCCESS</strong>:<?php echo htmlentities($msg); ?> </div><?php }?>
+	<p style="width: 350px;">
+		<b>Full name</b>  <input type="text" name="fname" class="form-control" id="fname" placeholder="Full Name" required="">
+	</p> 
+	<p style="width: 350px;">
+		<b>Email</b>  <input type="email" name="email" class="form-control" id="email" placeholder="Valid Email id" required="">
+	</p> 
+	<p style="width: 350px;">
+		<b>Mobile No</b>  <input type="text" name="mobileno" class="form-control" id="mobileno" maxlength="13" placeholder="Mobile No (e.g., 9841234567 or +9779841234567)" required="">
+	</p> 
+	<p style="width: 350px;">
+		<b>Subject</b>  <input type="text" name="subject" class="form-control" id="subject" placeholder="Subject" required="">
+	</p> 
+	<p style="width: 350px;">
+		<b>Description</b>  <textarea name="description" class="form-control" rows="6" cols="50" id="description" placeholder="Description" required=""></textarea> 
+	</p> 
+	<p style="width: 350px;">
+		<button type="submit" name="submit1" class="btn-primary btn">Submit</button>
+	</p>
+	</form>
+	</div>
+</div>
+<!--- /privacy ---->
+<!--- footer-top ---->
+<!--- /footer-top ---->
+<?php include('includes/footer.php');?>
+<!-- signup -->
+<?php include('includes/signup.php');?>			
+<!-- //signu -->
+<!-- signin -->
+<?php include('includes/signin.php');?>			
+<!-- //signin -->
+<!-- write us -->
+<?php include('includes/write-us.php');?>
+</body>
+</html>
